@@ -1,0 +1,67 @@
+# =====================================================================
+#  Tema Beamer TO Graduado — arquivos fora do controle de versão
+# =====================================================================
+
+# --- Subprodutos do pdfLaTeX / Beamer (refeitos a cada compilação)
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+
+# --- latexmk
+*.fls
+*.fdb_latexmk
+
+# --- Bibliografia (BibTeX / biblatex / biber)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*-blx.bib
+
+# --- Índices e glossários
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+
+# --- minted / listings com cache
+_minted*/
+*.pyg
+
+# --- Externalização do TikZ (\tikzexternalize)
+*.auxlock
+*.dpth
+*.md5
+
+# --- Fonte original em PowerPoint (não versionado)
+*.pptx
+*.potx
+
+# --- Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Sistemas operacionais
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# --- Pasta temporária (pode ser apagada)
+_to_delete/

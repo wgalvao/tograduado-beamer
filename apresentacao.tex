@@ -1,0 +1,166 @@
+% =====================================================================
+%  Modelo de aula — Projeto TO Graduado / UNITINS
+%  Compile com:  pdflatex apresentacao.tex   (rode 2x, ou use latexmk)
+% =====================================================================
+\documentclass[aspectratio=169, 11pt, t]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{listings}
+
+% Tema. Opções disponíveis:
+%   libdir=lib | numerarslides=false | secaocolorida=false
+\usetheme{TOgraduado}
+
+% Gera automaticamente uma tela de transição a cada \section
+\telasdesecao
+
+% ---------------------------------------------------------------------
+\title{Estruturas de Dados}
+\subtitle{Aula 04 --- Listas encadeadas}
+\author{Prof. Dr. Welington G. Rodrigues}
+\institute{Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas}
+\date{2026}
+% ---------------------------------------------------------------------
+
+\begin{document}
+
+% ------------------------------ Capa (foto em sangria + logomarca)
+\framecapa
+
+% ------------------------------ Identificação do curso
+\framecurso{Análise e Desenvolvimento de Sistemas}
+
+% ------------------------------ Identificação da aula
+\frameaula{Estruturas de Dados}{Listas encadeadas}{Dr. Welington G. Rodrigues}
+
+% ------------------------------ Agenda
+\frameagenda
+
+%======================================================================
+\section{Introdução}
+%======================================================================
+
+\begin{frame}{Insira o título aqui}
+  Insira aqui o seu texto, figuras, etc.
+
+  \vspace{0.4em}
+  Lembre-se de deixar as margens laterais como neste exemplo, caso contrário,
+  o aluno poderá ficar prejudicado na visualização do conteúdo.
+
+  \vspace{0.6em}
+  \begin{itemize}
+    \item Primeiro nível de marcador
+      \begin{itemize}
+        \item Segundo nível
+          \begin{itemize}
+            \item Terceiro nível
+          \end{itemize}
+      \end{itemize}
+    \item Use \destaque{destaque} para chamar atenção de um termo
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Blocos}{Subtítulo opcional do quadro}
+  \begin{block}{Definição}
+    Cada nó guarda um valor e a referência para o próximo.
+  \end{block}
+
+  \begin{alertblock}{Atenção}
+    Percorrer a lista custa $O(n)$ --- não há acesso direto por índice.
+  \end{alertblock}
+
+  \begin{exampleblock}{Exemplo}
+    \texttt{no.proximo = novoNo;}
+  \end{exampleblock}
+\end{frame}
+
+%======================================================================
+\section{Fundamentos}
+%======================================================================
+
+\begin{frame}{Duas colunas}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Inserção no início: $O(1)$
+        \item Busca por valor: $O(n)$
+        \item Remoção conhecida a referência: $O(1)$
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \dado{$O(1)$}{custo de inserção no início}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4em}
+  \citacao{Programas são feitos para serem lidos por pessoas e,
+  apenas incidentalmente, para serem executados por máquinas.}{Abelson e Sussman}
+\end{frame}
+
+\begin{frame}{Tabela}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Operação} & \textbf{Vetor} & \textbf{Lista encadeada} \\
+      \midrule
+      Acesso por índice   & $O(1)$ & $O(n)$ \\
+      Inserção no início  & $O(n)$ & $O(1)$ \\
+      Remoção no fim      & $O(1)$ & $O(n)$ \\
+      \bottomrule
+    \end{tabular}
+    \caption{Comparação de custos assintóticos.}
+  \end{table}
+\end{frame}
+
+%======================================================================
+\section{Prática}
+%======================================================================
+
+\setLayout{limpo}
+\begin{frame}[fragile]{Layout limpo}
+  Sem marca d'água --- indicado para figuras grandes, diagramas ou trechos
+  longos de código.
+
+  \vspace{0.5em}
+  \lstset{basicstyle=\ttfamily\footnotesize, keywordstyle=\color{TOGciano},
+          commentstyle=\itshape\color{TOGcinza}, language=Java,
+          showstringspaces=false, frame=none}
+  \begin{lstlisting}
+class No {
+    int valor;
+    No proximo;      // referencia para o proximo elemento
+}
+  \end{lstlisting}
+\end{frame}
+
+\setLayout{escuro}
+\begin{frame}{Layout escuro}
+  Fundo azul-marinho com texto branco. Bom para uma pergunta, um dado forte
+  ou uma pausa visual no meio da aula.
+  \begin{itemize}
+    \item Marcadores ficam em laranja
+    \item A logomarca aparece no canto inferior direito
+  \end{itemize}
+\end{frame}
+\setLayout{conteudo}
+
+%======================================================================
+\section{Encerramento}
+%======================================================================
+
+\begin{frame}{Retomada}
+  \begin{itemize}
+    \item O que vimos hoje
+    \item O que fica para a próxima aula
+    \item Leitura recomendada
+  \end{itemize}
+\end{frame}
+
+% ------------------------------ Slide final
+\frameencerramento
+
+\end{document}

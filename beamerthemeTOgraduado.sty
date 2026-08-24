@@ -1,0 +1,448 @@
+% =====================================================================
+%  beamerthemeTOgraduado.sty
+%  Tema Beamer para o Projeto TO Graduado / UNITINS
+%  Baseado em "Base de slides do Projeto TO Graduado - Azul.pptx"
+%  Estrutura (agenda + telas de transição de seção) inspirada no
+%  UFGTeX-Presentation <https://github.com/deuslirio/UFGTeX-Presentation>
+%
+%  Motor alvo: pdfLaTeX   |   Use \documentclass[aspectratio=169]{beamer}
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeTOgraduado}[2026/08/24 v1.0 Tema TO Graduado - UNITINS]
+
+% ---------------------------------------------------------------------
+% Opções do tema
+%   libdir=<pasta>        pasta com backgrounds/ e logos/   (padrão: lib)
+%   numerarslides=false   desliga a numeração no rodapé
+%   secaocolorida=false   usa sempre azul nas seções/agenda
+% ---------------------------------------------------------------------
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=TOG, prefix=TOG@}
+\DeclareStringOption[lib]{libdir}
+\DeclareBoolOption[true]{numerarslides}
+\DeclareBoolOption[true]{secaocolorida}
+\ProcessKeyvalOptions*
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[scaled=0.92]{helvet}
+\renewcommand*\familydefault{\sfdefault}
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\mode<presentation>
+
+% ---------------------------------------------------------------------
+% Paleta oficial (extraída do .pptx)
+% ---------------------------------------------------------------------
+\definecolor{TOGazul}{HTML}{102749}     % azul-marinho dos títulos
+\definecolor{TOGciano}{HTML}{216FB1}    % ponto azul
+\definecolor{TOGlaranja}{HTML}{EEA22D}  % ponto laranja
+\definecolor{TOGverde}{HTML}{6FD0C6}    % ponto verde-água
+\definecolor{TOGouro}{HTML}{D08D00}     % colchete da marca
+\definecolor{TOGcinza}{HTML}{6E7A8A}    % texto secundário
+\definecolor{TOGcinzaclaro}{HTML}{F2F4F7}
+\definecolor{TOGcapa}{HTML}{001B34}     % azul do fundo da capa
+
+% ---------------------------------------------------------------------
+% Recursos gráficos
+% ---------------------------------------------------------------------
+\newcommand{\TOGbgconteudo}{\TOG@libdir/backgrounds/fundo-conteudo.png}
+\newcommand{\TOGbgcapa}{\TOG@libdir/backgrounds/fundo-capa.jpg}
+\newcommand{\TOGlogomarca}{\TOG@libdir/logos/tograduado-branco.png}
+\newcommand{\TOGlogounitins}{\TOG@libdir/logos/unitins-cor.png}
+
+% ---------------------------------------------------------------------
+% Margens espelhando o .pptx (16cm x 9cm)
+% ---------------------------------------------------------------------
+\setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
+
+% ---------------------------------------------------------------------
+% Cor cíclica por seção  ->  \TOGseccolor{<número>} define \TOGseccol
+% ---------------------------------------------------------------------
+\newcount\TOG@cnta
+\newcount\TOG@cntb
+\newcommand{\TOGseccol}{TOGciano}
+\newcommand{\TOGseccolor}[1]{%
+  \ifTOG@secaocolorida
+    \TOG@cnta=\numexpr#1\relax
+    \TOG@cntb=\TOG@cnta
+    \divide\TOG@cntb by 4\relax
+    \multiply\TOG@cntb by 4\relax
+    \advance\TOG@cnta by -\TOG@cntb
+    \edef\TOGseccol{\ifcase\TOG@cnta TOGouro\or TOGciano\or TOGlaranja\or
+                    TOGverde\else TOGciano\fi}%
+  \else
+    \def\TOGseccol{TOGciano}%
+  \fi
+}
+
+% ---------------------------------------------------------------------
+% Cores e fontes dos elementos Beamer
+% ---------------------------------------------------------------------
+\setbeamercolor{normal text}{fg=TOGazul, bg=white}
+\setbeamercolor{structure}{fg=TOGciano}
+\setbeamercolor{frametitle}{fg=TOGazul}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=TOGverde}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{date}{fg=white}
+\setbeamercolor{alerted text}{fg=TOGouro}
+\setbeamercolor{example text}{fg=TOGciano}
+\setbeamercolor{itemize item}{fg=TOGciano}
+\setbeamercolor{itemize subitem}{fg=TOGlaranja}
+\setbeamercolor{itemize subsubitem}{fg=TOGverde}
+\setbeamercolor{enumerate item}{fg=TOGciano}
+\setbeamercolor{caption name}{fg=TOGciano}
+\setbeamercolor{section number projected}{bg=TOGciano, fg=white}
+\setbeamercolor{bibliography item}{fg=TOGazul}
+\setbeamercolor*{bibliography entry title}{fg=TOGazul}
+\setbeamercolor*{bibliography entry author}{fg=TOGcinza}
+
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small, series=\mdseries}
+\setbeamerfont{title}{size=\LARGE, series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{author}{size=\small, series=\bfseries}
+\setbeamerfont{institute}{size=\footnotesize}
+\setbeamerfont{date}{size=\footnotesize}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raise0.6pt\hbox{\small$\bullet$}}
+\setbeamertemplate{itemize subitem}{\raise0.6pt\hbox{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subsubitem}{\raise0.6pt\hbox{\tiny$\blacksquare$}}
+\setbeamertemplate{caption}[numbered]
+
+% ---------------------------------------------------------------------
+% Título do quadro — alinhado ao .pptx (x = 1,1 cm / y ≈ 1,25 cm)
+% ---------------------------------------------------------------------
+\setbeamertemplate{headline}{\vskip0.95cm}
+\setbeamertemplate{frametitle}{%
+  \begin{beamercolorbox}[wd=10.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\strut\par%
+    \ifx\insertframesubtitle\@empty\else
+      {\usebeamerfont{framesubtitle}\color{TOGcinza}\insertframesubtitle\strut\par}%
+    \fi
+  \end{beamercolorbox}%
+  \vskip0.30cm%
+}
+
+% ---------------------------------------------------------------------
+% Rodapé — numeração discreta
+% ---------------------------------------------------------------------
+\setbeamertemplate{footline}{%
+  \ifTOG@numerarslides
+    \hbox to\paperwidth{\hfill\raisebox{0.42cm}{%
+      \color{TOGcinza}\fontsize{7.5}{9}\selectfont\insertframenumber}\hspace{0.9cm}}%
+  \fi
+}
+
+% =====================================================================
+%  LAYOUTS   ->  \setLayout{capa|conteudo|limpo|escuro|secao}
+% =====================================================================
+\newcommand{\TOG@dots}[2]{%
+  \fill[TOGciano]   (#1,#2)          circle (0.105);
+  \fill[TOGlaranja] (#1+0.43,#2)     circle (0.105);
+  \fill[TOGverde]   (#1+0.86,#2)     circle (0.105);
+}
+
+\newcommand{\TOG@claro}{%
+  \setbeamercolor{normal text}{fg=TOGazul, bg=white}%
+  \setbeamercolor{frametitle}{fg=TOGazul}%
+  \setbeamercolor{structure}{fg=TOGciano}%
+  \setbeamercolor{itemize item}{fg=TOGciano}%
+  \setbeamercolor{itemize subitem}{fg=TOGlaranja}%
+  \usebeamercolor[fg]{normal text}%
+}
+\newcommand{\TOG@escurocores}{%
+  \setbeamercolor{normal text}{fg=white, bg=TOGazul}%
+  \setbeamercolor{frametitle}{fg=white}%
+  \setbeamercolor{structure}{fg=TOGlaranja}%
+  \setbeamercolor{itemize item}{fg=TOGlaranja}%
+  \setbeamercolor{itemize subitem}{fg=TOGverde}%
+  \usebeamercolor[fg]{normal text}%
+}
+
+% --- conteúdo: fundo claro com marca d'água e logo UNITINS (padrão)
+\newcommand{\TOG@layout@conteudo}{%
+  \TOG@claro
+  \setbeamertemplate{background}{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{\TOGbgconteudo}%
+  }%
+}
+
+% --- limpo: branco total, apenas os três pontos
+\newcommand{\TOG@layout@limpo}{%
+  \TOG@claro
+  \setbeamertemplate{background}{%
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \fill[white] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \TOG@dots{1.06}{8.16}
+    \end{tikzpicture}%
+  }%
+}
+
+% --- escuro: azul-marinho cheio, texto branco
+\newcommand{\TOG@layout@escuro}{%
+  \TOG@escurocores
+  \setbeamertemplate{background}{%
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \fill[TOGazul] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \TOG@dots{1.06}{8.16}
+      \node[anchor=south east, inner sep=0pt] at (15.0,0.5)
+        {\includegraphics[width=3.0cm]{\TOGlogomarca}};
+    \end{tikzpicture}%
+  }%
+}
+
+% --- capa: foto em sangria
+\newcommand{\TOG@layout@capa}{%
+  \setbeamercolor{normal text}{fg=white, bg=TOGcapa}%
+  \usebeamercolor[fg]{normal text}%
+  \setbeamertemplate{background}{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{\TOGbgcapa}%
+  }%
+}
+
+% --- seção: tela de transição entre tópicos
+\newcommand{\TOG@layout@secao}{%
+  \TOG@escurocores
+  \setbeamertemplate{background}{%
+    \begin{tikzpicture}[x=1cm, y=1cm]
+      \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \fill[TOGazul] (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      % leve vinheta radial, sem emendas visíveis
+      \shade[inner color=TOGazul, outer color=TOGcapa]
+        (11.5,4.5) circle (13cm);
+      \TOG@dots{1.06}{8.16}
+      \node[anchor=south east, inner sep=0pt] at (15.0,0.5)
+        {\includegraphics[width=3.0cm]{\TOGlogomarca}};
+    \end{tikzpicture}%
+  }%
+}
+
+\newcommand{\setLayout}[1]{%
+  \ifcsname TOG@layout@#1\endcsname
+    \csname TOG@layout@#1\endcsname
+  \else
+    \PackageWarning{beamerthemeTOgraduado}{Layout "#1" inexistente. Use
+      capa, conteudo, limpo, escuro ou secao}%
+  \fi
+}
+
+\TOG@layout@conteudo   % layout inicial
+
+% =====================================================================
+%  CAPA
+% =====================================================================
+\defbeamertemplate*{title page}{TOgraduado}{%
+  \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+    % logomarca na mesma posição do .pptx
+    \node[anchor=north west, inner sep=0pt]
+      at ([shift={(3.05,-2.86)}]current page.north west)
+      {\includegraphics[width=11.9cm]{\TOGlogomarca}};
+    % bloco de texto no quadrante inferior esquerdo (livre na arte)
+    \node[anchor=north west, inner sep=0pt, text width=9.3cm]
+      at ([shift={(1.6,-5.60)}]current page.north west) {%
+      \color{white}%
+      \ifx\inserttitle\@empty\else
+        {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+        \vskip3pt\textcolor{TOGlaranja}{\rule{1.6cm}{1.4pt}}\par\vskip6pt%
+      \fi
+      \ifx\insertsubtitle\@empty\else
+        {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+        \vskip7pt%
+      \fi
+      \ifx\insertauthor\@empty\else
+        {\usebeamerfont{author}\color{white}\insertauthor\par}\vskip2pt%
+      \fi
+      \ifx\insertinstitute\@empty\else
+        {\usebeamerfont{institute}\color{white}\insertinstitute\par}\vskip2pt%
+      \fi
+      \ifx\insertdate\@empty\else
+        {\usebeamerfont{date}\color{white}\insertdate\par}%
+      \fi
+    };
+  \end{tikzpicture}%
+}
+
+% \framecapa — quadro de capa pronto
+\newcommand{\framecapa}{%
+  \setLayout{capa}%
+  \begin{frame}[plain, noframenumbering]
+    \titlepage
+  \end{frame}%
+  \setLayout{conteudo}%
+}
+
+% =====================================================================
+%  QUADROS ESPECIAIS DO TEMPLATE ORIGINAL
+% =====================================================================
+% \framecurso{Análise e Desenvolvimento de Sistemas}
+\newcommand{\framecurso}[1]{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+      \node[anchor=north, align=center, text width=13.2cm, inner sep=0pt]
+        at ([shift={(0,-2.90)}]current page.north)
+        {\color{TOGazul}\bfseries\fontsize{15}{26}\selectfont
+         \hyphenchar\font=-1\relax
+         \hyphenpenalty=10000\exhyphenpenalty=10000
+         \MakeUppercase{Curso Superior de Tecnologia em}\\
+         \MakeUppercase{#1}};
+      \node[anchor=north, inner sep=0pt]
+        at ([shift={(0,-6.4)}]current page.north)
+        {\color{TOGlaranja}\rule{2.0cm}{1.6pt}};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+% \frameaula{Disciplina}{Tema da aula}{Professor(a)}
+\newcommand{\frameaula}[3]{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+      \node[anchor=north west, align=left, text width=11.5cm, inner sep=0pt]
+        at ([shift={(2.11,-3.10)}]current page.north west)
+        {\color{TOGazul}\fontsize{14}{29}\selectfont
+          \textbf{Disciplina:}~#1\par
+          \textbf{Tema da Aula:}~#2\par
+          \textbf{Professor(a):}~#3\par};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+% \frameencerramento  ou  \frameencerramento[ATÉ A PRÓXIMA!]
+\newcommand{\frameencerramento}[1][Bons estudos!]{%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+      \node[anchor=center, align=center, text width=12cm, inner sep=0pt]
+        at ([shift={(0,0.35)}]current page.center)
+        {\color{TOGazul}\bfseries\fontsize{26}{32}\selectfont\MakeUppercase{#1}};
+      \node[anchor=north, inner sep=0pt]
+        at ([shift={(0,-0.9)}]current page.center)
+        {\color{TOGlaranja}\rule{2.2cm}{1.8pt}};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+% =====================================================================
+%  AGENDA (inspirada no UFGTeX-Presentation)
+% =====================================================================
+\setbeamertemplate{section in toc}{%
+  \TOGseccolor{\inserttocsectionnumber}%
+  \vskip0.30cm%
+  \leavevmode
+  \raisebox{-0.30\height}{%
+    \begin{tikzpicture}
+      \fill[\TOGseccol] (0,0) circle (0.30);
+      \node[white, font=\bfseries\footnotesize] at (0,0) {\inserttocsectionnumber};
+    \end{tikzpicture}}%
+  \hspace{0.30cm}%
+  {\color{TOGazul}\normalsize\bfseries\inserttocsection}\par
+}
+\setbeamertemplate{subsection in toc}{%
+  \hspace{1.30cm}{\color{TOGlaranja}\rule[0.25ex]{3.5pt}{3.5pt}}~%
+  {\color{TOGcinza}\small\inserttocsubsection}\par\vskip0.05cm
+}
+
+% \frameagenda  ou  \frameagenda[Roteiro da aula]
+\newcommand{\frameagenda}[1][Agenda]{%
+  \begin{frame}{#1}
+    \vskip-0.20cm
+    \tableofcontents[hideallsubsections]
+  \end{frame}%
+}
+
+% \frameagendaatual — agenda com a seção corrente em destaque
+\newcommand{\frameagendaatual}[1][Agenda]{%
+  \begin{frame}[noframenumbering]{#1}
+    \vskip-0.20cm
+    \tableofcontents[currentsection, hideallsubsections,
+                     sectionstyle=show/shaded]
+  \end{frame}%
+}
+
+% =====================================================================
+%  TELA DE TRANSIÇÃO DE SEÇÃO
+% =====================================================================
+\newcommand{\TOGsectionframe}{%
+  \setLayout{secao}%
+  \begin{frame}[plain, noframenumbering]
+    \TOGseccolor{\insertsectionnumber}%
+    \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+      % barra vertical colorida
+      \fill[\TOGseccol] ([shift={(1.55,-2.70)}]current page.north west)
+        rectangle ([shift={(1.70,-6.10)}]current page.north west);
+      % numeral da seção
+      \node[anchor=base west, inner sep=0pt]
+        at ([shift={(2.25,-3.90)}]current page.north west)
+        {\color{\TOGseccol}\fontsize{46}{46}\selectfont\bfseries\insertsectionnumber};
+      % título da seção
+      \node[anchor=north west, align=left, text width=11.0cm, inner sep=0pt]
+        at ([shift={(2.25,-4.55)}]current page.north west)
+        {\color{white}\bfseries\fontsize{20}{26}\selectfont\insertsectionhead};
+    \end{tikzpicture}
+  \end{frame}%
+  \setLayout{conteudo}%
+}
+
+% Ative no preâmbulo:  \telasdesecao
+\newcommand{\telasdesecao}{\AtBeginSection[]{\TOGsectionframe}}
+
+% =====================================================================
+%  BLOCOS
+% =====================================================================
+\tcbset{
+  TOGbloco/.style={
+    enhanced, sharp corners=all, boxrule=0pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=4pt, after skip=5pt,
+    colback=TOGcinzaclaro, colframe=TOGcinzaclaro,
+    colbacktitle=TOGcinzaclaro, coltitle=TOGazul, coltext=TOGazul,
+    fonttitle=\bfseries, titlerule=0pt, toptitle=5pt, bottomtitle=0pt,
+    borderline west={3pt}{0pt}{TOGciano},
+  }
+}
+\renewenvironment{block}[1]{%
+  \begin{tcolorbox}[TOGbloco, title={#1}]%
+}{\end{tcolorbox}}
+\renewenvironment{alertblock}[1]{%
+  \begin{tcolorbox}[TOGbloco, title={#1}, borderline west={3pt}{0pt}{TOGouro}]%
+}{\end{tcolorbox}}
+\renewenvironment{exampleblock}[1]{%
+  \begin{tcolorbox}[TOGbloco, title={#1}, borderline west={3pt}{0pt}{TOGverde}]%
+}{\end{tcolorbox}}
+
+% =====================================================================
+%  UTILITÁRIOS
+% =====================================================================
+\newcommand{\destaque}[1]{\textcolor{TOGouro}{\textbf{#1}}}
+
+% \dado{87\%}{taxa de aprovação}
+\newcommand{\dado}[2]{%
+  \begin{center}
+    {\color{TOGciano}\bfseries\fontsize{30}{34}\selectfont #1}\par
+    \vskip3pt{\color{TOGcinza}\footnotesize #2\par}
+  \end{center}%
+}
+
+% \citacao{texto}{autor}
+\newcommand{\citacao}[2]{%
+  \begin{tcolorbox}[TOGbloco, borderline west={3pt}{0pt}{TOGlaranja}]
+    {\itshape #1}\par\vskip4pt
+    \hfill{\footnotesize\color{TOGcinza}--- #2}
+  \end{tcolorbox}%
+}
+
+\newcommand{\logounitins}[1][2cm]{\includegraphics[width=#1]{\TOGlogounitins}}
+\newcommand{\logotograduado}[1][4cm]{\includegraphics[width=#1]{\TOGlogomarca}}
+
+\mode<all>
+\endinput
