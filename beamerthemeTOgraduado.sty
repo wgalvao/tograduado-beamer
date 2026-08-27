@@ -106,10 +106,10 @@
 \setbeamerfont{frametitle}{size=\Large, series=\bfseries}
 \setbeamerfont{framesubtitle}{size=\small, series=\mdseries}
 \setbeamerfont{title}{size=\LARGE, series=\bfseries}
-\setbeamerfont{subtitle}{size=\normalsize, series=\mdseries}
+\setbeamerfont{subtitle}{size=\small, series=\mdseries}
 \setbeamerfont{author}{size=\small, series=\bfseries}
-\setbeamerfont{institute}{size=\footnotesize}
-\setbeamerfont{date}{size=\footnotesize}
+\setbeamerfont{institute}{size=\scriptsize}
+\setbeamerfont{date}{size=\scriptsize}
 \setbeamerfont{alerted text}{series=\bfseries}
 \setbeamerfont{block title}{size=\normalsize, series=\bfseries}
 
@@ -245,29 +245,29 @@
 % =====================================================================
 \defbeamertemplate*{title page}{TOgraduado}{%
   \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
-    % logomarca do projeto
-    \node[anchor=north west, inner sep=0pt]
-      at ([shift={(1.85,-1.60)}]current page.north west)
-      {\includegraphics[width=9.4cm]{\TOGlogomarca}};
+    % logomarca do projeto — centralizada no eixo vertical da página
+    \node[anchor=north, inner sep=0pt]
+      at ([shift={(0,-3.60)}]current page.north)
+      {\includegraphics[width=7.8cm]{\TOGlogomarca}};
     % bloco único de identificação da aula
     % (título = disciplina, subtítulo = tema, autor = professor,
-    %  institute = curso) — evita a faixa da logo UNITINS à direita
-    \node[anchor=north west, inner sep=0pt, text width=8.4cm]
-      at ([shift={(2.55,-4.90)}]current page.north west) {%
+    %  institute = curso) — alinhado à borda esquerda da logomarca
+    \node[anchor=north west, inner sep=0pt, text width=8.0cm]
+      at ([shift={(4.10,-5.45)}]current page.north west) {%
       \color{white}\hyphenpenalty=10000\exhyphenpenalty=10000%
       \ifx\inserttitle\@empty\else
         {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
-        \vskip4pt\textcolor{TOGlaranja}{\rule{1.7cm}{1.4pt}}\par\vskip7pt%
+        \vskip3pt\textcolor{TOGlaranja}{\rule{1.7cm}{1.4pt}}\par\vskip5pt%
       \fi
       \ifx\insertsubtitle\@empty\else
         {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-        \vskip10pt%
+        \vskip7pt%
       \fi
       \ifx\insertauthor\@empty\else
-        {\usebeamerfont{author}\color{white}\insertauthor\par}\vskip3pt%
+        {\usebeamerfont{author}\color{white}\insertauthor\par}\vskip2pt%
       \fi
       \ifx\insertinstitute\@empty\else
-        {\usebeamerfont{institute}\color{white!80}\insertinstitute\par}\vskip3pt%
+        {\usebeamerfont{institute}\color{white!80}\insertinstitute\par}\vskip2pt%
       \fi
       \ifx\insertdate\@empty\else
         {\usebeamerfont{date}\color{white!80}\insertdate\par}%
