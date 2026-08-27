@@ -245,30 +245,32 @@
 % =====================================================================
 \defbeamertemplate*{title page}{TOgraduado}{%
   \begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
-    % logomarca na mesma posição do .pptx
+    % logomarca do projeto
     \node[anchor=north west, inner sep=0pt]
-      at ([shift={(3.05,-2.86)}]current page.north west)
-      {\includegraphics[width=11.9cm]{\TOGlogomarca}};
-    % bloco de texto no quadrante inferior esquerdo (livre na arte)
-    \node[anchor=north west, inner sep=0pt, text width=9.3cm]
-      at ([shift={(1.6,-5.60)}]current page.north west) {%
-      \color{white}%
+      at ([shift={(1.85,-1.60)}]current page.north west)
+      {\includegraphics[width=9.4cm]{\TOGlogomarca}};
+    % bloco único de identificação da aula
+    % (título = disciplina, subtítulo = tema, autor = professor,
+    %  institute = curso) — evita a faixa da logo UNITINS à direita
+    \node[anchor=north west, inner sep=0pt, text width=8.4cm]
+      at ([shift={(2.55,-4.90)}]current page.north west) {%
+      \color{white}\hyphenpenalty=10000\exhyphenpenalty=10000%
       \ifx\inserttitle\@empty\else
         {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
-        \vskip3pt\textcolor{TOGlaranja}{\rule{1.6cm}{1.4pt}}\par\vskip6pt%
+        \vskip4pt\textcolor{TOGlaranja}{\rule{1.7cm}{1.4pt}}\par\vskip7pt%
       \fi
       \ifx\insertsubtitle\@empty\else
         {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
-        \vskip7pt%
+        \vskip10pt%
       \fi
       \ifx\insertauthor\@empty\else
-        {\usebeamerfont{author}\color{white}\insertauthor\par}\vskip2pt%
+        {\usebeamerfont{author}\color{white}\insertauthor\par}\vskip3pt%
       \fi
       \ifx\insertinstitute\@empty\else
-        {\usebeamerfont{institute}\color{white}\insertinstitute\par}\vskip2pt%
+        {\usebeamerfont{institute}\color{white!80}\insertinstitute\par}\vskip3pt%
       \fi
       \ifx\insertdate\@empty\else
-        {\usebeamerfont{date}\color{white}\insertdate\par}%
+        {\usebeamerfont{date}\color{white!80}\insertdate\par}%
       \fi
     };
   \end{tikzpicture}%
@@ -284,7 +286,11 @@
 }
 
 % =====================================================================
-%  QUADROS ESPECIAIS DO TEMPLATE ORIGINAL
+%  QUADROS OPCIONAIS (fidelidade ao .pptx original)
+%
+%  A capa já traz disciplina, tema, professor e curso em um único slide.
+%  Os dois quadros abaixo só fazem sentido se você quiser reproduzir a
+%  sequência de três slides do PowerPoint — do contrário, não os use.
 % =====================================================================
 % \framecurso{Análise e Desenvolvimento de Sistemas}
 \newcommand{\framecurso}[1]{%

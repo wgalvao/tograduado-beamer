@@ -45,16 +45,15 @@ selecionar **pdfLaTeX** nas configurações do projeto.
 \usetheme{TOgraduado}
 \telasdesecao          % gera uma tela de transição a cada \section
 
-\title{Estruturas de Dados}
-\subtitle{Aula 04 --- Listas encadeadas}
-\author{Prof. Fulano de Tal}
-\institute{Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas}
+% A capa reúne tudo em um slide só:
+\title{Estruturas de Dados}                                 % disciplina
+\subtitle{Aula 04 --- Listas encadeadas}                    % tema da aula
+\author{Prof. Fulano de Tal}                                % professor(a)
+\institute{Tecnologia em Análise e Desenvolvimento de Sistemas}  % curso
 \date{2026}
 
 \begin{document}
 \framecapa
-\framecurso{Análise e Desenvolvimento de Sistemas}
-\frameaula{Estruturas de Dados}{Listas encadeadas}{Fulano de Tal}
 \frameagenda
 
 \section{Introdução}
@@ -82,17 +81,36 @@ selecionar **pdfLaTeX** nas configurações do projeto.
 
 ## Quadros prontos
 
-| Comando | Corresponde ao slide do .pptx |
+| Comando | O que gera |
 |---|---|
-| `\framecapa` | Capa com a foto e a logomarca TOgraduado |
-| `\framecurso{Nome do curso}` | "CURSO SUPERIOR DE TECNOLOGIA EM …" |
-| `\frameaula{Disciplina}{Tema}{Professor(a)}` | Disciplina / Tema da Aula / Professor(a) |
-| `\frameagenda[Título]` | Sumário numerado e colorido (não existe no .pptx) |
+| `\framecapa` | Capa: foto em sangria, logomarca e identificação completa da aula |
+| `\frameagenda[Título]` | Sumário numerado e colorido |
 | `\frameagendaatual[Título]` | Sumário com a seção corrente destacada |
 | `\frameencerramento[Texto]` | "BONS ESTUDOS!" |
 
-O texto da capa vem de `\title`, `\subtitle`, `\author`, `\institute` e `\date`.
-Se algum deles não for definido, o bloco correspondente simplesmente não aparece.
+A capa monta a identificação a partir dos comandos padrão do Beamer:
+
+| Comando | Papel na capa |
+|---|---|
+| `\title` | Disciplina (linha principal) |
+| `\subtitle` | Tema da aula |
+| `\author` | Professor(a) |
+| `\institute` | Curso |
+| `\date` | Semestre / ano |
+
+Se algum deles não for definido, a linha correspondente simplesmente não aparece.
+
+### Quadros opcionais (fidelidade ao .pptx)
+
+O PowerPoint original gastava três slides no que a capa agora resolve em um:
+capa, "CURSO SUPERIOR DE TECNOLOGIA EM …" e Disciplina/Tema/Professor(a).
+Se você precisar reproduzir essa sequência, os dois quadros continuam
+disponíveis — mas o padrão é não usá-los:
+
+```latex
+\framecurso{Análise e Desenvolvimento de Sistemas}
+\frameaula{Estruturas de Dados}{Listas encadeadas}{Fulano de Tal}
+```
 
 ## Layouts
 
@@ -160,6 +178,9 @@ Todas estão disponíveis como cores do `xcolor`: `\textcolor{TOGciano}{...}`.
 
 - Proporção 16:9 (16 cm × 9 cm), margens laterais de 1,1 cm e título do quadro
   a ~1,25 cm do topo — as mesmas medidas do arquivo original.
+- A abertura foi condensada: os três primeiros slides do `.pptx` (capa, curso e
+  identificação da aula) repetiam a mesma informação e viraram uma capa única,
+  no espírito do UFGTeX. Os quadros originais seguem disponíveis como opcionais.
 - Arial é substituída por **Helvetica** (`helvet`, escala 0,92), métrica
   praticamente idêntica e disponível em qualquer instalação TeX.
 - Os fundos e logos foram extraídos das mídias embutidas no `.pptx`
